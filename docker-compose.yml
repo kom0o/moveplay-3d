@@ -1,0 +1,38 @@
+services:
+  moveplay:
+    image: node:20-alpine
+    restart: always
+    mem_limit: 768m
+    working_dir: /app
+    environment:
+      - PORT=4173
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ ! -f /app/dist/index.html ]; then
+          rm -rf /app/*
+          wget -qO- https://github.com/kom0o/moveplay-3d/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C /app
+          rm -f package-lock.json
+          npm install --no-audit --no-fund
+          npm run build
+          npm prune --omit=dev
+        fi
+        export NODE_ENV=production
+        exec node server/tv-relay.mjs
+    networks:
+      - web_public
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web_public"
+      - "traefik.http.routers.moveplay-game.rule=Host(`game.horizonz.online`)"
+      - "traefik.http.routers.moveplay-game.entrypoints=websecure"
+      - "traefik.http.routers.moveplay-game.tls=true"
+      - "traefik.http.routers.moveplay-game.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.moveplay-game.service=moveplay-game"
+      - "traefik.http.services.moveplay-game.loadbalancer.server.port=4173"
+
+networks:
+  web_public:
+    external: true

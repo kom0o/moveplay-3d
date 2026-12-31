@@ -1,0 +1,18 @@
+{
+  "name": "MovePlay 3D — Kids Motion Playground",
+  "short_name": "MovePlay 3D",
+  "description": "Move, run, jump, and play! Your 3D avatar copies every move on your phone or TV.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#131033",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
